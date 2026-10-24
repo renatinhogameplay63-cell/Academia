@@ -1,25 +1,59 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anilha Academia</title>
 <meta name="description" content="Musculação, cross training, funcional, HIIT, yoga e corrida. Aberto das 5h às 23h. Agende uma aula experimental grátis.">
-<meta name="theme-color" content="#1e2023">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e2023'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23d62839'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23ecede8'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0f0e0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f0e0c'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23d9a55b'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%230f0e0c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Big+Shoulders+Display:wght@600;800;900&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="styles.css?v=20">
+<link rel="stylesheet" href="styles.css?v=46">
 </head>
 <body>
 
+<!-- desenho da anilha de ferro usado nos planos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ferro-aro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9a8263"/><stop offset=".35" stop-color="#3a3026"/><stop offset=".7" stop-color="#1e1913"/><stop offset="1" stop-color="#6b5843"/>
+    </linearGradient>
+    <radialGradient id="ferro-face" cx=".4" cy=".35" r=".75">
+      <stop offset="0" stop-color="#3d342a"/><stop offset="1" stop-color="#1b1712"/>
+    </radialGradient>
+    <linearGradient id="ferro-miolo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b59a74"/><stop offset=".5" stop-color="#4a3e31"/><stop offset="1" stop-color="#2a231b"/>
+    </linearGradient>
+    <filter id="ferro-textura" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="ruido"/>
+      <feColorMatrix in="ruido" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0" result="grao"/>
+      <feComposite in="grao" in2="SourceGraphic" operator="in" result="graoFace"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="graoFace"/></feMerge>
+    </filter>
+    <symbol id="anilha-ferro" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="58" fill="url(#ferro-aro)"/>
+      <circle cx="60" cy="60" r="50.5" fill="#0d0b09"/>
+      <circle cx="60" cy="60" r="49.5" fill="url(#ferro-face)" filter="url(#ferro-textura)"/>
+      <g fill="#0b0a08" stroke="rgba(240,201,135,.18)" stroke-width="1">
+        <rect x="47" y="23" width="26" height="10" rx="5" transform="rotate(0 60 60)"/>
+        <rect x="47" y="23" width="26" height="10" rx="5" transform="rotate(120 60 60)"/>
+        <rect x="47" y="23" width="26" height="10" rx="5" transform="rotate(240 60 60)"/>
+      </g>
+      <circle cx="60" cy="60" r="19" fill="url(#ferro-miolo)"/>
+      <circle cx="60" cy="60" r="16.5" fill="#2a231b"/>
+      <circle cx="60" cy="60" r="11" fill="#070605" stroke="#000" stroke-width="1"/>
+      <circle cx="60" cy="60" r="57.5" fill="none" stroke="rgba(255,225,170,.25)" stroke-width="1"/>
+    </symbol>
+  </defs>
+</svg>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="topo" id="topo">
   <a class="marca" href="#inicio" aria-label="Anilha Academia, início">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="var(--vermelho)"/><circle cx="20" cy="20" r="12.5" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><circle cx="20" cy="20" r="4.5" fill="var(--magnesio)"/></svg>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="var(--ouro)"/><circle cx="20" cy="20" r="12.5" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><circle cx="20" cy="20" r="4.5" fill="var(--noite)"/></svg>
     Anilha
   </a>
   <nav class="menu" id="menu" aria-label="Seções">
@@ -36,24 +70,19 @@
 
 <main id="conteudo">
 
-  <!-- Início: o halter 3D é a peça principal (halter.js) -->
+  <!-- Início -->
   <section class="hero" id="inicio" aria-labelledby="t-hero">
-    <canvas class="hero-halter" id="halter" aria-hidden="true"></canvas>
+    <div class="hero-foto" aria-hidden="true">
+      <div class="hero-foto-mov" id="hero-foto-mov"><img src="assets/hero-halter.webp" alt="" width="1672" height="941" fetchpriority="high"><span class="hero-brilho"></span></div>
+    </div>
     <div class="hero-texto">
-      <h1 id="t-hero"><span class="linha">Mais forte</span><span class="linha">a cada anilha.</span></h1>
-      <p class="hero-lead">Academia de bairro com estrutura de centro de treinamento. Musculação, cross, funcional e aulas coletivas, das 5h às 23h.</p>
+      <h1 id="t-hero"><span class="linha">Chega de</span><span class="linha">começar na</span><span class="linha"><em>segunda.</em></span></h1>
+      <p class="hero-lead">Você já prometeu vezes demais. A primeira aula é por nossa conta, com avaliação física e treino montado por professor. Só falta você aparecer.</p>
       <div class="hero-acoes">
-        <a class="botao" href="#contato">Agendar aula grátis</a>
+        <a class="botao" href="#contato">Quero começar hoje</a>
         <a class="botao botao-linha" href="#planos">Ver planos</a>
       </div>
     </div>
-    <aside class="hero-carga" aria-label="Carga do halter">
-      <p>Arraste o halter para girar</p>
-      <div class="carga">
-        <span class="carga-num" id="carga-num">0</span><span class="carga-un">kg</span>
-      </div>
-      <button class="botao-mini" id="troca-carga" type="button">Trocar carga</button>
-    </aside>
     <div class="hero-faixa" aria-hidden="true">
       <div class="faixa-trilho">
         <span>Aberto das 5h às 23h</span><span>Estacionamento grátis</span><span>Avaliação física inclusa</span><span>Sem taxa de matrícula</span><span>Wi-Fi e vestiário com chuveiro quente</span>
@@ -65,7 +94,7 @@
   <!-- Sobre -->
   <section class="sobre" id="sobre" aria-labelledby="t-sobre">
     <div class="sobre-foto">
-      <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=1200&q=70&auto=format&fit=crop" alt="Salão de musculação com aparelhos enfileirados" width="1200" height="800" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=1200&q=70&auto=format&fit=crop" alt="Salão de treino à noite, com luz baixa" width="1200" height="800" loading="lazy">
     </div>
     <div class="sobre-texto">
       <h2 id="t-sobre">Um galpão de 1.200 m² feito para treinar de verdade.</h2>
@@ -84,25 +113,25 @@
   <section class="modalidades" id="modalidades" aria-labelledby="t-mod">
     <div class="secao-cab">
       <h2 id="t-mod">Modalidades</h2>
-      <p>Seis jeitos de treinar, todos inclusos a partir do plano Anilha 20.</p>
+      <p>Seis jeitos de treinar, todos inclusos a partir do plano Força.</p>
     </div>
     <ul class="mod-lista" id="mod-lista">
-      <li style="--cor: var(--vermelho)" data-foto="https://images.unsplash.com/photo-1576678927484-cc907957088c?w=700&q=70&auto=format&fit=crop">
+      <li data-foto="https://images.unsplash.com/photo-1576678927484-cc907957088c?w=700&q=70&auto=format&fit=crop">
         <h3>Musculação</h3><p>Peso livre, máquinas e treino montado pelo professor.</p><span class="mod-quando">Todos os dias, livre</span>
       </li>
-      <li style="--cor: var(--azul)" data-foto="https://images.unsplash.com/photo-1508215885820-4585e56135c8?w=700&q=70&auto=format&fit=crop">
+      <li data-foto="https://images.unsplash.com/photo-1508215885820-4585e56135c8?w=700&q=70&auto=format&fit=crop">
         <h3>Cross training</h3><p>Levantamento olímpico, ginástica e condicionamento em turma.</p><span class="mod-quando">Seg a sáb, 6 turmas</span>
       </li>
-      <li style="--cor: var(--amarelo)" data-foto="https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=700&q=70&auto=format&fit=crop">
+      <li data-foto="https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=700&q=70&auto=format&fit=crop">
         <h3>Funcional</h3><p>Corda naval, kettlebell e peso do corpo, em circuito.</p><span class="mod-quando">Seg a sex, 4 turmas</span>
       </li>
-      <li style="--cor: var(--verde)" data-foto="https://images.unsplash.com/photo-1594737625785-a6cbdabd333c?w=700&q=70&auto=format&fit=crop">
+      <li data-foto="https://images.unsplash.com/photo-1594737625785-a6cbdabd333c?w=700&q=70&auto=format&fit=crop">
         <h3>HIIT</h3><p>30 minutos de intervalado de alta intensidade.</p><span class="mod-quando">Seg a sex, 7h e 19h</span>
       </li>
-      <li style="--cor: var(--magnesio)" data-foto="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=700&q=70&auto=format&fit=crop">
+      <li data-foto="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=700&q=70&auto=format&fit=crop">
         <h3>Yoga</h3><p>Mobilidade, respiração e força, no estúdio do segundo andar.</p><span class="mod-quando">Ter, qui e sáb</span>
       </li>
-      <li style="--cor: var(--cinza)" data-foto="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=700&q=70&auto=format&fit=crop">
+      <li data-foto="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=700&q=70&auto=format&fit=crop">
         <h3>Grupo de corrida</h3><p>Treinos na rua com planilha, do 5 km à meia maratona.</p><span class="mod-quando">Ter e qui, 6h</span>
       </li>
     </ul>
@@ -129,9 +158,9 @@
       </div>
     </div>
     <div class="planos-grade">
-      <article class="plano" style="--cor: var(--verde)">
-        <div class="plano-anilha" aria-hidden="true"><span>10</span></div>
-        <h3>Anilha 10</h3>
+      <article class="plano luz-mouse">
+        <div class="plano-anilha" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#anilha-ferro"/><text x="60" y="101" class="peso-sombra">10 KG</text><text x="60" y="100.5" class="peso">10 KG</text></svg></div>
+        <h3>Base</h3>
         <p class="plano-para">Para quem quer só a musculação.</p>
         <p class="preco"><span class="preco-rs">R$</span><span class="preco-valor" data-mensal="99" data-anual="79">99</span><span class="preco-por">/mês</span></p>
         <p class="preco-nota" data-nota-mensal="Sem fidelidade" data-nota-anual="R$ 948 cobrados uma vez por ano">Sem fidelidade</p>
@@ -140,35 +169,35 @@
           <li>Avaliação física na entrada</li>
           <li>Treino revisado a cada 6 semanas</li>
         </ul>
-        <a class="botao botao-linha" href="#contato" data-plano="Anilha 10">Quero o Anilha 10</a>
+        <a class="botao botao-linha" href="#contato" data-plano="Base">Começar no plano Base</a>
       </article>
-      <article class="plano plano-destaque" style="--cor: var(--azul)">
+      <article class="plano plano-destaque luz-mouse feixe">
         <p class="plano-selo">O mais escolhido</p>
-        <div class="plano-anilha" aria-hidden="true"><span>20</span></div>
-        <h3>Anilha 20</h3>
+        <div class="plano-anilha" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#anilha-ferro"/><text x="60" y="101" class="peso-sombra">25 KG</text><text x="60" y="100.5" class="peso">25 KG</text></svg></div>
+        <h3>Força</h3>
         <p class="plano-para">Musculação e todas as aulas coletivas.</p>
         <p class="preco"><span class="preco-rs">R$</span><span class="preco-valor" data-mensal="149" data-anual="119">149</span><span class="preco-por">/mês</span></p>
         <p class="preco-nota" data-nota-mensal="Sem fidelidade" data-nota-anual="R$ 1.428 cobrados uma vez por ano">Sem fidelidade</p>
         <ul>
-          <li>Tudo do Anilha 10</li>
+          <li>Tudo do plano Base</li>
           <li>Cross, funcional, HIIT, yoga e corrida</li>
           <li>Leva um amigo por mês</li>
         </ul>
-        <a class="botao" href="#contato" data-plano="Anilha 20">Quero o Anilha 20</a>
+        <a class="botao" href="#contato" data-plano="Força">Começar no plano Força</a>
       </article>
-      <article class="plano" style="--cor: var(--vermelho)">
-        <div class="plano-anilha" aria-hidden="true"><span>25</span></div>
-        <h3>Anilha 25</h3>
+      <article class="plano luz-mouse">
+        <div class="plano-anilha" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#anilha-ferro"/><text x="60" y="101" class="peso-sombra">50 KG</text><text x="60" y="100.5" class="peso">50 KG</text></svg></div>
+        <h3>Elite</h3>
         <p class="plano-para">Com acompanhamento de perto.</p>
         <p class="preco"><span class="preco-rs">R$</span><span class="preco-valor" data-mensal="219" data-anual="175">219</span><span class="preco-por">/mês</span></p>
         <p class="preco-nota" data-nota-mensal="Sem fidelidade" data-nota-anual="R$ 2.100 cobrados uma vez por ano">Sem fidelidade</p>
         <ul>
-          <li>Tudo do Anilha 20</li>
+          <li>Tudo do plano Força</li>
           <li>2 sessões de personal por mês</li>
           <li>Avaliação física todo mês</li>
           <li>Armário fixo e toalha</li>
         </ul>
-        <a class="botao botao-linha" href="#contato" data-plano="Anilha 25">Quero o Anilha 25</a>
+        <a class="botao botao-linha" href="#contato" data-plano="Elite">Começar no plano Elite</a>
       </article>
     </div>
   </section>
@@ -207,40 +236,37 @@
     </div>
   </section>
 
-  <!-- Galeria com ampliação -->
+  <!-- Galeria -->
   <section class="galeria" id="galeria" aria-labelledby="t-gal">
     <div class="secao-cab">
       <h2 id="t-gal">Por dentro da Anilha</h2>
-      <p>Clique numa foto para ampliar.</p>
     </div>
     <div class="gal-grade" id="gal-grade">
-      <button type="button" class="g-alta"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&q=70&auto=format&fit=crop" alt="Fileira de halteres no salão" loading="lazy"></button>
-      <button type="button"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=900&q=70&auto=format&fit=crop" alt="Levantamento terra com anilhas de borracha" loading="lazy"></button>
-      <button type="button"><img src="https://images.unsplash.com/photo-1584466977773-e625c37cdd50?w=900&q=70&auto=format&fit=crop" alt="Supino com ajuda do professor" loading="lazy"></button>
-      <button type="button" class="g-larga"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=1200&q=70&auto=format&fit=crop" alt="Área de esteiras e bikes com janelas grandes" loading="lazy"></button>
-      <button type="button" class="g-alta"><img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=900&q=70&auto=format&fit=crop" alt="Aluno na barra fixa" loading="lazy"></button>
-      <button type="button"><img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=900&q=70&auto=format&fit=crop" alt="Aluna com a barra nas costas para o agachamento" loading="lazy"></button>
-      <button type="button"><img src="https://images.unsplash.com/photo-1532384748853-8f54a8f476e2?w=900&q=70&auto=format&fit=crop" alt="Aluna fazendo remada com halter" loading="lazy"></button>
-      <button type="button"><img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=900&q=70&auto=format&fit=crop" alt="Alongamento no estúdio de yoga" loading="lazy"></button>
-      <button type="button"><img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=1200&q=70&auto=format&fit=crop" alt="Salão de cardio à noite" loading="lazy"></button>
+      <figure class="g-alta"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&q=70&auto=format&fit=crop" alt="Fileira de halteres no salão" loading="lazy"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=900&q=70&auto=format&fit=crop" alt="Levantamento terra com anilhas de borracha" loading="lazy"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1584466977773-e625c37cdd50?w=900&q=70&auto=format&fit=crop" alt="Supino com ajuda do professor" loading="lazy"></figure>
+      <figure class="g-larga"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=1200&q=70&auto=format&fit=crop" alt="Área de esteiras e bikes com janelas grandes" loading="lazy"></figure>
+      <figure class="g-alta"><img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=900&q=70&auto=format&fit=crop" alt="Aluno na barra fixa" loading="lazy"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=900&q=70&auto=format&fit=crop" alt="Aluna com a barra nas costas para o agachamento" loading="lazy"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1532384748853-8f54a8f476e2?w=900&q=70&auto=format&fit=crop" alt="Aluna fazendo remada com halter" loading="lazy"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=900&q=70&auto=format&fit=crop" alt="Alongamento no estúdio de yoga" loading="lazy"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=1200&q=70&auto=format&fit=crop" alt="Salão de musculação com aparelhos enfileirados" loading="lazy"></figure>
     </div>
   </section>
 
-  <dialog class="lupa" id="lupa" aria-label="Foto ampliada">
-    <img id="lupa-img" alt="">
-    <p id="lupa-legenda"></p>
-    <div class="lupa-nav">
-      <button type="button" id="lupa-ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" id="lupa-prox" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      <button type="button" id="lupa-fecha" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    </div>
-  </dialog>
-
   <!-- Dúvidas -->
   <section class="duvidas" aria-labelledby="t-duv">
-    <h2 id="t-duv">Antes de começar</h2>
+    <div class="duv-lado">
+      <h2 id="t-duv">Antes de começar</h2>
+      <p>As perguntas que quase todo mundo faz antes da primeira aula. Se a sua não estiver aqui, a recepção responde pelo WhatsApp.</p>
+      <figure class="duv-foto">
+        <img src="https://images.unsplash.com/photo-1584466977773-e625c37cdd50?w=900&q=70&auto=format&fit=crop" alt="Professor acompanhando um aluno no supino" width="900" height="600" loading="lazy">
+        <figcaption>Na primeira semana, um professor acompanha cada treino seu.</figcaption>
+      </figure>
+      <a class="botao botao-linha" id="duv-zap" href="#" target="_blank" rel="noopener">Tirar uma dúvida no WhatsApp</a>
+    </div>
     <div class="duv-lista">
-      <details><summary>Posso fazer uma aula antes de assinar?</summary><p>Pode. A aula experimental é grátis, dura uma hora e você escolhe a modalidade. É só agendar no formulário abaixo.</p></details>
+      <details open><summary>Posso fazer uma aula antes de assinar?</summary><p>Pode. A aula experimental é grátis, dura uma hora e você escolhe a modalidade. É só agendar no formulário abaixo.</p></details>
       <details><summary>Tem taxa de matrícula ou fidelidade?</summary><p>Não. Os planos mensais podem ser cancelados a qualquer momento, sem multa. O anual é pago de uma vez e sai 20% mais barato.</p></details>
       <details><summary>Nunca treinei. Vou ficar perdido?</summary><p>Não vai. Na primeira semana um professor acompanha seus treinos de perto e ensina cada aparelho.</p></details>
       <details><summary>Quais são os horários mais vazios?</summary><p>Entre 9h e 11h e depois das 21h. O pico é das 18h às 20h.</p></details>
@@ -260,7 +286,7 @@
         <div><dt>Instagram</dt><dd><a href="#" rel="noopener">@anilha.academia</a></dd></div>
       </dl>
     </div>
-    <form class="form" id="form-contato" novalidate>
+    <form class="form feixe" id="form-contato" novalidate>
       <div class="campo">
         <label for="c-nome">Seu nome</label>
         <input id="c-nome" name="nome" autocomplete="name" required>
@@ -292,10 +318,37 @@
 </main>
 
 <footer class="rodape">
-  <p class="rodape-marca">Anilha</p>
+  <div class="rodape-grade">
+    <div class="rodape-sobre">
+      <a class="marca" href="#inicio" aria-label="Anilha Academia, início">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="var(--ouro)"/><circle cx="20" cy="20" r="12.5" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><circle cx="20" cy="20" r="4.5" fill="var(--noite)"/></svg>
+        Anilha
+      </a>
+      <p>Academia de bairro com estrutura de centro de treinamento. Musculação, cross, funcional e aulas coletivas desde 2016.</p>
+      <div class="rodape-redes">
+        <a href="#" rel="noopener" aria-label="Instagram da Anilha"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+        <a href="#" id="rodape-zap" target="_blank" rel="noopener" aria-label="WhatsApp da Anilha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A7.5 7.5 0 1 1 8.6 18.6z"/><path d="M9.2 9.3c.2 1.9 1.6 3.6 3.6 4.4l1-.9 1.6.8-.3 1.2c-3.3.2-6.6-2.9-6.6-6.2l1.2-.4.8 1.6z"/></svg></a>
+      </div>
+    </div>
+    <nav class="rodape-col" aria-label="Rodapé">
+      <h3>Navegue</h3>
+      <a href="#sobre">Sobre</a><a href="#modalidades">Modalidades</a><a href="#horarios">Grade de aulas</a><a href="#planos">Planos</a><a href="#professores">Professores</a><a href="#contato">Aula grátis</a>
+    </nav>
+    <div class="rodape-col">
+      <h3>Horário</h3>
+      <p>Seg a sex<br><strong>5h às 23h</strong></p>
+      <p>Sáb e dom<br><strong>8h às 18h</strong></p>
+    </div>
+    <div class="rodape-col">
+      <h3>Onde fica</h3>
+      <p>Rua dos Atletas, 450<br>Vila Esperança</p>
+      <p><a href="tel:+5511900000000">(11) 90000-0000</a></p>
+    </div>
+  </div>
+  <div class="rodape-marca" aria-hidden="true"><span class="rodape-contorno">Anilha</span><span class="rodape-cheia">Anilha</span></div>
   <div class="rodape-linhas">
-    <p>Anilha Academia é um projeto fictício: nome, endereço, telefone e preços são de exemplo.</p>
-    <a href="#inicio">Voltar ao início</a>
+    <p>© 2026 Anilha Academia. Projeto fictício: nome, endereço, telefone e preços são de exemplo.</p>
+    <a class="rodape-topo" href="#inicio">Voltar ao início <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></a>
   </div>
 </footer>
 
@@ -303,11 +356,9 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A7.5 7.5 0 1 1 8.6 18.6z"/><path d="M9.2 9.3c.2 1.9 1.6 3.6 3.6 4.4l1-.9 1.6.8-.3 1.2c-3.3.2-6.6-2.9-6.6-6.2l1.2-.4.8 1.6z"/></svg>
 </a>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="halter.js?v=20"></script>
-<script src="main.js?v=20"></script>
+<script src="main.js?v=46"></script>
 </body>
 </html>
